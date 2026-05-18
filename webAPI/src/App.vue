@@ -12,6 +12,10 @@
     <input
       type="text"
       v-model="address">
+    <p>カナ住所</p>
+    <input
+      type="text"
+      v-model="kana">
   </div>
 </template>
 
@@ -20,7 +24,8 @@ export default {
   data () {
     return {
       zipcode: '',
-      address: ''
+      address: '',
+      kana: ''
     }
   },
 
@@ -35,12 +40,17 @@ export default {
       if (!data.results) {
         alert('住所が見つかりません')
       } else {
-        const result = data.results[0]
-        this.address =
-          result.address1 +
-          result.address2 +
-          result.address3
+        this.address = this.createAddress(data.results[0])
+        this.kana = this.createKana(data.results[0])
       }
+    },
+
+    createAddress (result) {
+      return `${result.address1}${result.address2}${result.address3}`
+    },
+
+    createKana (result) {
+      return `${result.kana1}${result.kana2}${result.kana3}`
     }
   }
 }
